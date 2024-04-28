@@ -13,9 +13,10 @@ export LDFLAGS="-lstdc++ $LDFLAGS"
 
 
 if [[ "${CONDA_BUILD_CROSS_COMPILATION:-}" == "1" ]]; then
-    export PG_CONFIG=${BUILD_PREFIX}/bin/pg_config
+    chmod +x ${RECIPE_DIR}/arm64_pg_config
+    PG_CONFIG="${RECIPE_DIR}/arm64_pg_config"
 else
-    export PG_CONFIG=${PREFIX}/bin/pg_config
+    PG_CONFIG=${PREFIX}/bin/pg_config
 fi
 
 ./configure \
